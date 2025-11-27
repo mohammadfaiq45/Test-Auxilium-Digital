@@ -15,8 +15,6 @@ A **FastAPI-based Book Recommendation API** that uses OpenAI GPT models to provi
   - [Root Endpoint](#root-endpoint)  
   - [Recommend Endpoint](#recommend-endpoint)  
 - [Request & Response Examples](#request--response-examples)  
-- [Error Handling](#error-handling)  
-- [Future Improvements](#future-improvements)  
 
 ---
 
@@ -44,67 +42,42 @@ A **FastAPI-based Book Recommendation API** that uses OpenAI GPT models to provi
 
 ---
 
-## Installation
+### Install dependencies:
 
-1. Clone the repository:
-
-```bash
-git clone https://github.com/yourusername/llm-book-recommendation.git
-cd llm-book-recommendation
-Create a virtual environment and activate it:
-
-bash
-Copy code
-python -m venv venv
-# Windows
-venv\Scripts\activate
-# macOS/Linux
-source venv/bin/activate
-Install dependencies:
-
-bash
-Copy code
 pip install fastapi uvicorn python-dotenv openai
-Environment Variables
+
+### Environment Variables
 Create a .env file in the project root and add your OpenAI API key:
 
-bash
-Copy code
 OPENAI_API_KEY=sk-your_openai_api_key_here
 Note: Never commit your API key to a public repository.
 
-Running the API
-Start the FastAPI server:
-
-bash
-Copy code
-uvicorn main:app --reload
+### Running the API 
+Start the FastAPI server: uvicorn main:app --reload
 API will be available at http://127.0.0.1:8000
 
-Swagger UI (API documentation & testing) available at http://127.0.0.1:8000/docs
+### Swagger UI (API documentation & testing) available at http://127.0.0.1:8000/docs
 
-API Endpoints
+### API Endpoints
 Root Endpoint
 GET /
 
-Health check
-
-Response:
+#### Response:
 
 json
 Copy code
 {
   "status": "API running successfully!"
 }
-Recommend Endpoint
+
+### Recommend Endpoint
 POST /recommend
 
 Generate personalized book recommendations using LLM.
 
-Request Body Schema:
+#### Request Body Schema:
 
 json
-Copy code
 {
   "model": "gpt-5-mini",
   "user_profile": {
@@ -130,7 +103,7 @@ catalog → Optional list of books to recommend from
 
 k → Number of recommendations (1–20)
 
-Response Example:
+#### Response Example:
 
 json
 Copy code
@@ -155,16 +128,3 @@ Copy code
     ]
   }
 }
-Error Handling
-Status Code	Reason	Example
-422	Validation error (missing required fields)	Missing model or user_profile
-500	Internal server error	LLM API key invalid, quota exceeded, or model not found
-
-Future Improvements
-Add vector embeddings for catalog search for better recommendations
-
-Integrate user feedback loop to improve personalized recommendations
-
-Add authentication & logging for production readiness
-
-Support multiple languages and genres
