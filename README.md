@@ -46,17 +46,25 @@ A **FastAPI-based Book Recommendation API** that uses OpenAI GPT models to provi
 
 pip install fastapi uvicorn python-dotenv openai
 
+---
+
+
 ### Environment Variables
 Create a .env file in the project root and add your OpenAI API key:
 
 OPENAI_API_KEY=sk-your_openai_api_key_here
 Note: Never commit your API key to a public repository.
 
+---
+
+
 ### Running the API 
 Start the FastAPI server: uvicorn main:app --reload
 API will be available at http://127.0.0.1:8000
 
 ### Swagger UI (API documentation & testing) available at http://127.0.0.1:8000/docs
+
+---
 
 ### API Endpoints
 Root Endpoint
@@ -69,6 +77,8 @@ Copy code
 {
   "status": "API running successfully!"
 }
+
+---
 
 ### Recommend Endpoint
 POST /recommend
